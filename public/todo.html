@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern To-Do App</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center font-sans">
+
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-slate-100 mx-4">
+        <h1 class="text-3xl font-extrabold text-slate-800 mb-6 text-center tracking-tight">
+            My <span class="text-indigo-600">To-Do</span> List
+        </h1>
+
+        <form id="todo-form" class="flex gap-2 mb-6">
+            <input 
+                type="text" 
+                id="todo-input" 
+                placeholder="ADD TODO.." 
+                class="flex-1 px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 text-slate-700 transition"
+                required
+            >
+            <button 
+                type="submit" 
+                class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-3 rounded-xl transition-all shadow-md active:scale-95"
+            >
+                Add
+            </button>
+        </form>
+
+        <ul id="todo-list" class="space-y-3">
+            </ul>
+
+       <p id="empty-msg" class="text-center text-slate-400 text-sm mt-4">"Don't put off until tomorrow what you can do today."</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

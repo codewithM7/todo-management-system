@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Modern To-Do</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center font-sans">
+
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-slate-100 mx-4">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">
+                Create <span class="text-indigo-600">Account</span>
+            </h1>
+            <p class="text-slate-400 text-sm mt-2">Apna account banayein aur tasks manage karna shuru karein!</p>
+        </div>
+
+        <!-- Form -->
+        <form id="signup-form" class="space-y-5">
+            <!-- Full Name Input -->
+            <div>
+                <label class="block text-sm font-semibold text-slate-600 mb-1.5" for="name">Full Name</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                        <i class="fa-regular fa-user"></i>
+                    </span>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        placeholder="Rahul Kumar" 
+                        class="w-full pl-10 pr-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 text-slate-700 transition"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Email Input -->
+            <div>
+                <label class="block text-sm font-semibold text-slate-600 mb-1.5" for="email">Email Address</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                        <i class="fa-regular fa-envelope"></i>
+                    </span>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="name@example.com" 
+                        class="w-full pl-10 pr-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 text-slate-700 transition"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Password Input -->
+            <div>
+                <label class="block text-sm font-semibold text-slate-600 mb-1.5" for="password">Password</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="••••••••" 
+                        class="w-full pl-10 pr-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 text-slate-700 transition"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Terms & Conditions Checkbox -->
+            <div class="flex items-start">
+                <div class="flex items-center h-5">
+                    <input 
+                        id="terms" 
+                        type="checkbox" 
+                        class="w-4 h-4 border-2 border-slate-300 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" 
+                        required
+                    >
+                </div>
+                <label for="terms" class="ml-2 text-sm text-slate-500 cursor-pointer select-none">
+                    I agree to the <span class="text-indigo-600 font-semibold hover:underline">Terms & Conditions</span>
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+                type="submit" 
+                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg active:scale-[0.98] mt-2 cursor-pointer"
+            >
+                Sign Up
+            </button>
+        </form>
+
+        <!-- Footer Link -->
+        <p class="text-center text-slate-500 text-sm mt-6">
+            Already have an account? 
+            <a href="login.html" class="text-indigo-600 font-bold hover:underline ml-1">Log In</a>
+        </p>
+    </div>
+
+    <!-- JS Logic to handle Signup (Optional Redirection) -->
+    <script>
+       document.getElementById("signup-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch("/signup", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name,
+            email,
+            password
+        })
+    });
+
+    const message = await response.text();
+
+    alert(message);
+});
+    </script>
+</body>
+</html>
